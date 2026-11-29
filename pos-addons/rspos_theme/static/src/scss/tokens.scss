@@ -1,27 +1,34 @@
 // ============================================================================
-// RetailSoft POS — design tokens
+// Sodai Super Shop: design tokens (built by RetailSoftBD)
 // Prepended to web._assets_primary_variables so they win over Odoo's
-// `!default` declarations in every bundle (backend, frontend, POS).
+// `!default` declarations in every bundle (backend, frontend, POS, kiosk).
 //
-// Palette: zinc neutrals, near-black ink, a single teal accent.
+// Palette taken from the Sodai Super Shop logo:
+//   navy  #1c3a6e  (সদাই)  : ink, primary actions
+//   green #0b7a5f  (সুপার) : accent: selection, focus, "Pay"
+//   red   #d0142c  (শপ)    : danger only
+//   orange #f28c13 (bag)   : warning only
+// Surfaces are cool slate greys so the brand colours stay the only colour.
 // ============================================================================
 
-// Neutrals (zinc)
+// Neutrals (slate)
 $o-white:    #ffffff;
-$o-gray-100: #f4f4f5;
-$o-gray-200: #e4e4e7;
-$o-gray-300: #d4d4d8;
-$o-gray-400: #a1a1aa;
-$o-gray-500: #71717a;
-$o-gray-600: #52525b;
-$o-gray-700: #3f3f46;
-$o-gray-800: #27272a;
-$o-gray-900: #18181b;
-$o-black:    #09090b;
+$o-gray-100: #f1f5f9;
+$o-gray-200: #e2e8f0;
+$o-gray-300: #cbd5e1;
+$o-gray-400: #94a3b8;
+$o-gray-500: #64748b;
+$o-gray-600: #475569;
+$o-gray-700: #334155;
+$o-gray-800: #1e293b;
+$o-gray-900: #0f172a;
+$o-black:    #020617;
 
 // Brand
-$rs-ink:    #18181b;
-$rs-accent: #0d9488;   // teal 600: the only colour accent in the system
+$rs-ink:    #1c3a6e;
+$rs-accent: #0b7a5f;
+$rs-red:    #d0142c;
+$rs-orange: #f28c13;
 
 $o-community-color: $rs-ink;
 $o-brand-odoo:      $rs-ink;
@@ -29,28 +36,28 @@ $o-brand-primary:   $rs-ink;
 $o-brand-secondary: $o-gray-500;
 $o-action:          $rs-ink;
 
-// Semantic colours, slightly desaturated to stay calm
-$o-success: #059669;
-$o-info:    #0e7490;
-$o-warning: #d97706;
-$o-danger:  #dc2626;
+// Semantic colours
+$o-success: $rs-accent;
+$o-info:    #1d6fa5;
+$o-warning: $rs-orange;
+$o-danger:  $rs-red;
 
 // Surfaces & text
-$o-main-bg-color:         #fafafa;
+$o-main-bg-color:         #f8fafc;
 $o-main-text-color:       $o-gray-700;
 $o-main-headings-color:   $o-gray-900;
 $o-main-link-color:       $rs-accent;
 $o-view-background-color: #ffffff;
-$o-component-active-bg:     #f0fdfa;
+$o-component-active-bg:     #ecfdf5;
 $o-component-active-border: $rs-accent;
 
-// Typography: Inter when available, then the platform UI font
-$o-system-fonts: ("Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+// Typography: Inter when available, Noto Sans Bengali for Bangla text
+$o-system-fonts: ("Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", "Noto Sans Bengali", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
 
 // Backend top bar: white, hairline border, dark text
-$o-navbar-background:       #ffffff;
-$o-navbar-border-bottom:    1px solid $o-gray-200;
-$o-navbar-entry-color:      $o-gray-700;
+$o-navbar-background:         #ffffff;
+$o-navbar-border-bottom:      1px solid $o-gray-200;
+$o-navbar-entry-color:        $o-gray-700;
 $o-navbar-entry-color--hover: $rs-ink;
-$o-navbar-entry-bg--hover:  $o-gray-100;
-$o-navbar-badge-bg:         $rs-accent;
+$o-navbar-entry-bg--hover:    $o-gray-100;
+$o-navbar-badge-bg:           $rs-red;

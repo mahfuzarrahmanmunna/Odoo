@@ -1,13 +1,13 @@
 // ============================================================================
-// RetailSoft POS — backend refinements
+// Sodai Super Shop — backend refinements
 // Tokens already recolour most of the UI; this file only adjusts shape,
 // spacing and a handful of components.
 // ============================================================================
 
 $rs-radius: 10px;
 $rs-radius-sm: 6px;
-$rs-shadow: 0 1px 2px rgba(9, 9, 11, .04), 0 1px 3px rgba(9, 9, 11, .06);
-$rs-shadow-lg: 0 8px 24px rgba(9, 9, 11, .08);
+$rs-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 1px 3px rgba(15, 23, 42, .06);
+$rs-shadow-lg: 0 8px 24px rgba(15, 23, 42, .08);
 
 body.o_web_client {
     -webkit-font-smoothing: antialiased;
@@ -51,6 +51,11 @@ body.o_web_client {
 .o_searchview {
     border-radius: $rs-radius-sm;
     border-color: $o-gray-200;
+
+    &:focus-within {
+        border-color: $rs-accent;
+        box-shadow: 0 0 0 3px rgba($rs-accent, .15);
+    }
 }
 
 // ---- Buttons -------------------------------------------------------------
@@ -60,7 +65,7 @@ body.o_web_client {
 }
 .o_web_client .btn-primary {
     box-shadow: $rs-shadow;
-    &:hover, &:focus { background: $o-black; border-color: $o-black; }
+    &:hover, &:focus { background: #142c55; border-color: #142c55; }
 }
 .o_web_client .btn-secondary {
     background: #fff;
@@ -100,12 +105,14 @@ body.o_web_client {
         border-bottom: 1px solid $o-gray-200;
     }
     tbody tr.o_data_row:hover > td {
-        background: #fafafa;
+        background: #f8fafc;
     }
 }
 
-// ---- Kanban (including the POS dashboard) -------------------------------
-.o_kanban_renderer .o_kanban_record {
+// ---- Kanban ------------------------------------------------------------
+// Plain kanban views get a card treatment; dashboards (POS, Invoicing...)
+// already draw their own card, so only their radius/hover is refined.
+.o_kanban_renderer:not(.o_kanban_dashboard) .o_kanban_record:not(.o_kanban_ghost) {
     border: 1px solid $o-gray-200;
     border-radius: $rs-radius;
     box-shadow: none;
@@ -116,9 +123,19 @@ body.o_web_client {
         box-shadow: $rs-shadow-lg;
     }
 }
-.o_kanban_dashboard.o_pos_kanban .o_kanban_record {
-    padding: 4px;
+.o_kanban_dashboard .o_kanban_record:not(.o_kanban_ghost) {
+    border-radius: $rs-radius;
+    overflow: hidden;
+    transition: box-shadow .15s ease;
 
+    &:hover { box-shadow: $rs-shadow-lg; }
+}
+.o_kanban_ghost {
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+.o_pos_kanban .o_kanban_record {
     .o_kanban_card_header_title .o_primary {
         font-size: 1.05rem;
         font-weight: 600;
@@ -143,7 +160,7 @@ body.o_web_client {
 .modal-content {
     border: 0;
     border-radius: 14px;
-    box-shadow: 0 24px 64px rgba(9, 9, 11, .18);
+    box-shadow: 0 24px 64px rgba(15, 23, 42, .18);
 }
 .o_web_client .badge.rounded-pill,
 .o_web_client .o_tag {

@@ -1,14 +1,14 @@
 // ============================================================================
-// RetailSoft POS — sign-in page
+// Sodai Super Shop — sign-in page
 // Scoped to the login layout via .rs-login (added in login_templates.xml).
 // ============================================================================
 
-$rs-accent: #0d9488;
+$rs-accent: #0b7a5f;
 
 body:has(.rs-login) {
     background:
         radial-gradient(1200px 600px at 100% -10%, rgba($rs-accent, .07), transparent 60%),
-        #fafafa !important;
+        #f8fafc !important;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -21,52 +21,42 @@ body:has(.rs-login) {
 
     .rs-login-card {
         width: 100%;
-        max-width: 380px;
+        max-width: 400px;
         background: #fff;
-        border: 1px solid #e4e4e7;
+        border: 1px solid #e2e8f0;
         border-radius: 16px;
-        box-shadow: 0 1px 2px rgba(9, 9, 11, .04), 0 12px 32px rgba(9, 9, 11, .06);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 12px 32px rgba(15, 23, 42, .06);
         padding: 36px 32px 28px;
-    }
+        position: relative;
+        overflow: hidden;
 
-    .rs-mark {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        font-weight: 650;
-        font-size: 1.05rem;
-        letter-spacing: -0.01em;
-        color: #18181b;
-
-        .rs-mark-dot {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            background: #18181b;
-            position: relative;
-
-            &::after {
-                content: "";
-                position: absolute;
-                right: 6px;
-                bottom: 6px;
-                width: 7px;
-                height: 7px;
-                border-radius: 50%;
-                background: $rs-accent;
-            }
+        // Brand stripe echoing the logo: navy, green, red
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1c3a6e 0 33.3%, #0b7a5f 33.3% 66.6%, #d0142c 66.6% 100%);
         }
     }
 
+    .rs-login-logo {
+        display: block;
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        margin: 0 auto;
+    }
+
     .rs-login-title {
-        margin: 24px 0 4px;
+        margin: 28px 0 4px;
         font-size: 1.35rem;
         font-weight: 650;
         letter-spacing: -0.02em;
-        color: #18181b;
+        color: #1c3a6e;
     }
     .rs-login-sub {
-        color: #71717a;
+        color: #64748b;
         font-size: .9rem;
         margin-bottom: 24px;
     }
@@ -74,12 +64,12 @@ body:has(.rs-login) {
     label {
         font-size: .8rem;
         font-weight: 600;
-        color: #3f3f46;
+        color: #334155;
     }
     .form-control {
         height: 42px;
         border-radius: 8px;
-        border-color: #e4e4e7;
+        border-color: #e2e8f0;
 
         &:focus {
             border-color: $rs-accent;
@@ -89,20 +79,23 @@ body:has(.rs-login) {
     .btn-primary {
         height: 42px;
         border-radius: 8px;
-        background: #18181b;
-        border-color: #18181b;
+        background: #1c3a6e;
+        border-color: #1c3a6e;
         font-weight: 600;
 
-        &:hover { background: #09090b; }
+        &:hover { background: #142c55; }
     }
     a { color: $rs-accent; }
 
     .rs-login-foot {
         margin-top: 24px;
         padding-top: 16px;
-        border-top: 1px solid #f4f4f5;
+        border-top: 1px solid #f1f5f9;
         font-size: .78rem;
-        color: #a1a1aa;
+        color: #94a3b8;
         text-align: center;
+
+        a { color: #64748b; font-weight: 600; text-decoration: none; }
+        a:hover { color: $rs-accent; }
     }
 }

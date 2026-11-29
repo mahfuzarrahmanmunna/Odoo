@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # ---------------------------------------------------------------------------
-# Create the RetailSoft POS database from scratch.
+# Create the Sodai Super Shop database from scratch (built by RetailSoftBD).
 #
-#   scripts/setup_pos_db.sh            # create retailpos_db (no demo data)
-#   scripts/setup_pos_db.sh --demo     # same, with Odoo demo products/orders
+#   scripts/setup_pos_db.sh            # create retailpos_db
 #   scripts/setup_pos_db.sh --reset    # drop retailpos_db first, then create
+#
+# Demo data is not offered: Odoo 17's POS demo records fail to load on top of
+# a localised chart of accounts (e.g. Bangladesh) and leave a half-built DB.
 #
 # Environment overrides: POS_DB, POS_COUNTRY (ISO code, default BD),
 # POS_LANG (default en_US), POS_ADMIN_LOGIN / POS_ADMIN_PASSWORD (admin/admin).
@@ -25,18 +27,19 @@ DEMO=0
 RESET=0
 for arg in "$@"; do
     case "$arg" in
-        --demo)  DEMO=1 ;;
         --reset) RESET=1 ;;
         *) echo "Unknown option: $arg" >&2; exit 2 ;;
     esac
 done
 
-if pgrep -f "odoo-bin.*$CONF" >/dev/null; then
-    echo "An Odoo server using $CONF is running. Stop it first." >&2
+# A running server keeps connections open to its database, so dropping it
+# would fail half-way. Matches both ./config/odoo.conf and absolute paths.
+if [ "$RESET" = 1 ] && pgrep -f "[o]doo-bin .*config/odoo\.conf" >/dev/null; then
+    echo "An Odoo server for this project is running. Stop it before --reset." >&2
     exit 1
 fi
 
-echo "==> Database: $DB  (country=$COUNTRY, lang=$LANG_CODE, demo=$DEMO)"
+echo "==> Database: $DB  (country=$COUNTRY, lang=$LANG_CODE)"
 
 # 1) Create (or recreate) the database with the company country set, so the
 #    matching chart of accounts and currency are installed automatically.
@@ -63,17 +66,27 @@ print("    base installed")
 PYEOF
 
 # 2) Install the POS suite (pulls in every POS mode + the theme).
-DEMO_FLAG=(--without-demo=all)
-[ "$DEMO" = 1 ] && DEMO_FLAG=(--without-demo=)
 echo "==> Installing rspos_suite"
-"$PY" "$BIN" -c "$CONF" -d "$DB" -i rspos_suite "${DEMO_FLAG[@]}" \
-    --stop-after-init --logfile=
+INSTALL_LOG="$ROOT/logs/setup_${DB}.log"
+"$PY" "$BIN" -c "$CONF" -d "$DB" -i rspos_suite --without-demo=all \
+    --stop-after-init --logfile="$INSTALL_LOG"
+# odoo-bin exits 0 even when a module fails to install: check for real.
+if grep -qE " (ERROR|CRITICAL) $DB " "$INSTALL_LOG"; then
+    echo "Install reported errors, see $INSTALL_LOG:" >&2
+    grep -E " (ERROR|CRITICAL) $DB " "$INSTALL_LOG" | head -5 >&2
+    exit 1
+fi
 
 # 3) Re-run the suite's setup once the chart of accounts is surely loaded
 #    (idempotent: wires payment methods for every register).
 echo "==> Finalising POS registers"
 "$PY" "$BIN" shell -c "$CONF" -d "$DB" --no-http --logfile= <<'SHEOF'
+import sys
 from odoo.addons.rspos_suite import post_init_hook
+state = env['ir.module.module'].search([('name', '=', 'rspos_suite')]).state
+if state != 'installed':
+    print(f"    rspos_suite is '{state}', not installed")
+    sys.exit(1)
 post_init_hook(env)
 env.cr.commit()
 for c in env['pos.config'].search([]):

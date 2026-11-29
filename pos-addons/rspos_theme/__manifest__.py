@@ -1,18 +1,24 @@
 {
-    'name': 'RetailSoft POS Theme',
-    'version': '17.0.1.0.0',
+    'name': 'Sodai Super Shop Theme',
+    'version': '17.0.2.0.0',
     'category': 'Themes/Backend',
-    'summary': 'Minimal monochrome design for backend, login and Point of Sale',
+    'summary': 'Sodai Super Shop branding and workspace design for backend, POS, login and PDFs',
     'description': """
-Design tokens (zinc greys + one teal accent) are injected into Odoo's primary
-SCSS variables, so every bundle (backend, login, POS, self-order) shares one
-palette. Component-level refinements live in scoped stylesheets.
+Sodai Super Shop (sodaisupershop.com) design layer, built by RetailSoftBD.
+
+* Brand tokens (navy / green / red from the Sodai logo) injected into Odoo's
+  primary SCSS variables, so backend, login, POS and kiosk share one palette.
+* Workspace shell: left app sidebar and a searchable app launcher.
+* Sodai logo on the login page, sidebar, POS top bar, favicon and company.
+* "Created by RetailSoftBD" credit, linked to retailsoftbd.com, on every PDF.
 """,
-    'author': 'RetailSoft',
+    'author': 'RetailSoftBD',
+    'website': 'https://retailsoftbd.com/',
     'license': 'LGPL-3',
     'depends': ['web', 'point_of_sale'],
     'data': [
         'views/login_templates.xml',
+        'views/report_templates.xml',
     ],
     'assets': {
         # Design tokens: must come BEFORE Odoo's own !default variables.
@@ -21,7 +27,11 @@ palette. Component-level refinements live in scoped stylesheets.
         ],
         'web.assets_backend': [
             'rspos_theme/static/src/scss/backend.scss',
+            'rspos_theme/static/src/scss/rail.scss',
+            'rspos_theme/static/src/webclient/app_rail.js',
+            'rspos_theme/static/src/webclient/app_rail.xml',
             'rspos_theme/static/src/js/title.js',
+            'rspos_theme/static/src/js/reload_guard.js',
         ],
         'web.assets_frontend': [
             'rspos_theme/static/src/scss/login.scss',

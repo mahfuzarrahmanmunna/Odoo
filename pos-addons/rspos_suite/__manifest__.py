@@ -1,10 +1,12 @@
 {
-    'name': 'RetailSoft POS Suite',
-    'version': '17.0.1.0.0',
+    'name': 'Sodai Super Shop Suite',
+    'version': '17.0.2.0.0',
     'category': 'Sales/Point of Sale',
-    'summary': 'Every Point of Sale mode in one install: retail, restaurant, kiosk, loyalty, cashiers',
+    'summary': 'Sodai Super Shop workspace: POS (all modes), Sales, Purchase, Inventory, Accounting, HR',
     'description': """
-One-click installer for a POS-only workspace.
+Sodai Super Shop (sodaisupershop.com) business workspace, built by RetailSoftBD.
+
+POS modes:
 
 * Retail register (point_of_sale)
 * Restaurant: floors, tables, kitchen printing, split bill (pos_restaurant)
@@ -15,10 +17,14 @@ One-click installer for a POS-only workspace.
 * Online payment (pos_online_payment)
 * Epson ePOS printers (pos_epson_printer)
 
+Business apps: Discuss, Contacts, Sales, Dashboards, Accounting
+(Odoomates community accounting), Purchase, Inventory, Employees.
+
 Payment terminals (Adyen, Stripe, Six, Viva Wallet...) are left out on
 purpose: install the one matching your hardware from Apps.
 """,
-    'author': 'RetailSoft',
+    'author': 'RetailSoftBD',
+    'website': 'https://retailsoftbd.com/',
     'license': 'LGPL-3',
     'depends': [
         'rspos_theme',
@@ -36,9 +42,19 @@ purpose: install the one matching your hardware from Apps.
         'pos_restaurant_loyalty',
         'pos_online_payment_self_order',
         'pos_self_order_epson_printer',
+        # Business apps
+        'contacts',
+        'sale_management',
+        'purchase',
+        'stock',
+        'hr',
+        'spreadsheet_dashboard',
+        'om_account_accountant',   # "Accounting" (Odoomates, community)
     ],
     'data': [
         'data/menu.xml',
+        'data/company.xml',
+        'data/pos_pages.xml',
     ],
     'post_init_hook': 'post_init_hook',
     'installable': True,

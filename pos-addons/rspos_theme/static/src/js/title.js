@@ -3,7 +3,7 @@
 
 import { registry } from "@web/core/registry";
 
-const BRAND = "RetailSoft POS";
+const BRAND = "Sodai Super Shop";
 
 const brandTitleService = {
     dependencies: ["title"],
