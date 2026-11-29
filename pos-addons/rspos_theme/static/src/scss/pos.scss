@@ -1,0 +1,306 @@
+// ============================================================================
+// RetailSoft POS — register UI
+// Monochrome surfaces, hairline borders, soft radii; teal marks selection and
+// the primary "Pay" action only.
+// ============================================================================
+
+$rs-ink: #18181b;
+$rs-accent: #0d9488;
+$rs-accent-soft: #f0fdfa;
+$rs-line: #e4e4e7;
+$rs-muted: #71717a;
+$rs-radius: 12px;
+$rs-radius-sm: 8px;
+$rs-shadow: 0 1px 2px rgba(9, 9, 11, .04), 0 1px 3px rgba(9, 9, 11, .05);
+$rs-shadow-lg: 0 10px 28px rgba(9, 9, 11, .10);
+
+.pos {
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.005em;
+    color: #27272a;
+}
+
+// ---- Top bar ------------------------------------------------------------
+.pos .pos-topheader {
+    background: #fff !important;
+    border-bottom: 1px solid $rs-line !important;
+
+    .navbar-button,
+    .btn-light {
+        background: transparent;
+        border: 0;
+        color: #3f3f46;
+        &:hover { background: #f4f4f5; }
+    }
+    .status-buttons > div { color: #3f3f46; }
+}
+
+.rs-pos-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+
+    .rs-pos-mark-dot {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        background: $rs-ink;
+        position: relative;
+
+        &::after {
+            content: "";
+            position: absolute;
+            right: 5px;
+            bottom: 5px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: $rs-accent;
+        }
+    }
+    .rs-pos-mark-text {
+        font-weight: 650;
+        font-size: 1rem;
+        letter-spacing: -0.01em;
+        color: $rs-ink;
+    }
+    .rs-pos-mark-sub {
+        font-size: .8rem;
+        color: $rs-muted;
+        padding-left: 10px;
+        border-left: 1px solid $rs-line;
+    }
+}
+
+.pos .sub-menu {
+    border: 1px solid $rs-line;
+    border-radius: $rs-radius;
+    padding: 4px;
+    .dropdown-item { border-radius: $rs-radius-sm; }
+}
+
+// ---- Surfaces -----------------------------------------------------------
+.pos .product-screen,
+.pos .payment-screen { background: #fafafa !important; }
+.pos .rightpane      { background: #fafafa !important; }
+.pos .leftpane {
+    background: #fff !important;
+    border-color: $rs-line !important;
+}
+
+// ---- Search & categories ------------------------------------------------
+.pos .products-widget-control {
+    background: #fff !important;
+    box-shadow: none !important;
+    border-bottom: 1px solid $rs-line;
+}
+.pos .category-button {
+    background: #fff;
+    border: 1px solid $rs-line;
+    border-radius: 999px !important;
+    margin: 2px;
+    padding: 4px 14px !important;
+    color: #3f3f46;
+    font-weight: 500;
+
+    &:hover { border-color: #a1a1aa; background: #fff; }
+    &.active, &.btn-primary {
+        background: $rs-ink;
+        border-color: $rs-ink;
+        color: #fff;
+    }
+}
+.pos .pos-search-bar,
+.pos .search-bar-container input,
+.pos input.form-control {
+    border-radius: $rs-radius-sm;
+    border-color: $rs-line;
+    &:focus {
+        border-color: $rs-accent;
+        box-shadow: 0 0 0 3px rgba($rs-accent, .15);
+    }
+}
+
+// ---- Product grid -------------------------------------------------------
+.pos .product-list {
+    gap: 12px;
+    padding: 12px !important;
+}
+.pos .product {
+    background: #fff !important;
+    border: 1px solid $rs-line !important;
+    border-radius: $rs-radius !important;
+    box-shadow: $rs-shadow;
+    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+
+    &:hover {
+        border-color: #a1a1aa !important;
+        box-shadow: $rs-shadow-lg;
+        transform: translateY(-1px);
+    }
+    &:active { transform: translateY(0); }
+
+    .product-img img {
+        background: #f4f4f5;
+        object-fit: cover;
+    }
+    .product-name {
+        font-weight: 600 !important;
+        color: $rs-ink;
+        font-size: .88rem;
+    }
+    .price-tag {
+        color: $rs-ink !important;
+        font-weight: 600 !important;
+        font-variant-numeric: tabular-nums;
+    }
+    .product-information-tag {
+        opacity: .55;
+        &:hover { opacity: 1; }
+    }
+}
+
+// ---- Order lines --------------------------------------------------------
+.pos .order-container,
+.pos .order { background: #fff; }
+
+.pos .orderline {
+    border-left: 3px solid transparent;
+    border-bottom: 1px solid #f4f4f5;
+    transition: background .1s ease;
+
+    .product-name { font-weight: 600 !important; color: $rs-ink; }
+    .price, .product-price {
+        font-variant-numeric: tabular-nums;
+        color: $rs-ink;
+    }
+    .info-list { color: $rs-muted; }
+
+    &:hover { background: #fafafa; }
+    &.selected {
+        background: $rs-accent-soft !important;
+        border-left-color: $rs-accent;
+    }
+}
+.pos .order-summary,
+.pos .order .summary {
+    border-top: 1px solid $rs-line;
+    font-variant-numeric: tabular-nums;
+    .total { color: $rs-ink; font-weight: 700; }
+}
+
+// ---- Control buttons ----------------------------------------------------
+.pos .control-buttons {
+    background: #fff !important;
+    gap: 6px;
+    padding: 8px;
+    border-color: $rs-line !important;
+}
+.pos .control-button {
+    background: #fff !important;
+    border: 1px solid $rs-line !important;
+    border-radius: $rs-radius-sm !important;
+    font-weight: 500 !important;
+    color: #3f3f46;
+    &:hover { background: #f4f4f5 !important; border-color: #d4d4d8 !important; }
+}
+
+// ---- Numpad & action pad ------------------------------------------------
+.pos .pads { border-color: $rs-line !important; background: #fff; }
+.pos .numpad {
+    padding: 6px;
+    gap: 6px 0;
+
+    > .btn {
+        background: #fff;
+        border: 1px solid $rs-line !important;
+        border-radius: $rs-radius-sm !important;
+        margin: 0 3px;
+        width: calc(25% - 6px);
+        font-weight: 600 !important;
+        font-variant-numeric: tabular-nums;
+        color: $rs-ink;
+        &:hover  { background: #f4f4f5; }
+        &.active { background: $rs-ink; color: #fff; border-color: $rs-ink !important; }
+    }
+}
+.pos .actionpad {
+    padding: 6px !important;
+    gap: 6px;
+    border-color: $rs-line !important;
+
+    .set-partner {
+        border: 1px solid $rs-line;
+        border-radius: $rs-radius-sm !important;
+        background: #fff;
+    }
+}
+
+// Primary call-to-action: the one place teal fills a surface
+.pos .pay-order-button,
+.pos .button.next.validation.highlight,
+.pos .validation-button:not(.secondary) {
+    background: $rs-accent !important;
+    border-color: $rs-accent !important;
+    color: #fff !important;
+    border-radius: $rs-radius-sm !important;
+    &:hover { background: darken($rs-accent, 5%) !important; }
+
+    .pay-circle { background: rgba(255, 255, 255, .16); border-radius: 50%; }
+}
+
+// ---- Payment screen -----------------------------------------------------
+.pos .payment-screen {
+    .left-content, .right-content { background: #fff !important; }
+    .center-content { background: #fafafa !important; border-color: $rs-line !important; }
+
+    .paymentmethod,
+    .payment-buttons .button {
+        background: #fff;
+        border: 1px solid $rs-line !important;
+        border-radius: $rs-radius-sm !important;
+        margin: 4px 8px;
+        &:hover { border-color: #a1a1aa !important; }
+    }
+    .paymentline.selected {
+        background: $rs-accent-soft;
+        border-left: 3px solid $rs-accent;
+    }
+    .payment-status-total-due,
+    .total { font-variant-numeric: tabular-nums; color: $rs-ink; }
+}
+
+// ---- Popups -------------------------------------------------------------
+.pos .modal-content,
+.pos .popup {
+    border: 0 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 24px 64px rgba(9, 9, 11, .18) !important;
+}
+.pos .modal-footer .btn,
+.pos .popup .button {
+    border-radius: $rs-radius-sm !important;
+}
+
+// ---- Floor plan (restaurant) -------------------------------------------
+.pos .floor-screen {
+    background: #fafafa !important;
+    .table {
+        border-radius: 14px;
+        box-shadow: $rs-shadow;
+        &.selected { outline: 2px solid $rs-accent; outline-offset: 2px; }
+    }
+}
+
+// ---- Receipt screen -----------------------------------------------------
+.pos .receipt-screen {
+    background: #fafafa !important;
+    .pos-receipt-container > div {
+        background: #fff;
+        border: 1px solid $rs-line;
+        border-radius: $rs-radius;
+        box-shadow: $rs-shadow-lg;
+    }
+}

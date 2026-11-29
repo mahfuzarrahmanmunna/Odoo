@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <!-- POS top bar: swap the Odoo logo for the RetailSoft wordmark.
+         Keeps the debug-widget toggle on click. -->
+    <t t-name="rspos_theme.Navbar" t-inherit="point_of_sale.Navbar" t-inherit-mode="extension">
+        <xpath expr="//img[hasclass('pos-logo')]" position="replace">
+            <div class="rs-pos-mark ms-3 me-auto align-self-center" t-on-click="() => debug.toggleWidget()">
+                <span class="rs-pos-mark-dot"/>
+                <span class="rs-pos-mark-text">RetailSoft</span>
+                <span class="rs-pos-mark-sub" t-esc="pos.config.name"/>
+            </div>
+        </xpath>
+    </t>
+</templates>

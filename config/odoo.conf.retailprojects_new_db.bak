@@ -1,0 +1,21 @@
+[options]
+admin_passwd = 7cd819648e50ab684c768ba0a76dc9dca916101667f9495f
+db_host = 127.0.0.1
+db_port = 5432
+db_user = retailprojects
+db_password = Mahfuz!
+db_name = retailprojects_new_db
+dbfilter = ^retailprojects_new_db$
+addons_path = /home/mahfuz/Projects/retailprojects_new/odoo/odoo/addons,/home/mahfuz/Projects/retailprojects_new/odoo/addons,/home/mahfuz/Projects/retailprojects_new/custom-addons,/home/mahfuz/Projects/retailprojects_new/custom-addons/odoomates
+data_dir = /home/mahfuz/Projects/retailprojects_new/data
+http_interface = 127.0.0.1
+http_port = 8191
+logfile = /home/mahfuz/Projects/retailprojects_new/logs/odoo.log
+log_level = info
+workers = 0
+max_cron_threads = 0
+proxy_mode = False
+list_db = False
+gevent_port = 8193
+pidfile = /home/mahfuz/Projects/retailprojects_new/logs/odoo.pid
+

@@ -1,0 +1,108 @@
+// ============================================================================
+// RetailSoft POS — sign-in page
+// Scoped to the login layout via .rs-login (added in login_templates.xml).
+// ============================================================================
+
+$rs-accent: #0d9488;
+
+body:has(.rs-login) {
+    background:
+        radial-gradient(1200px 600px at 100% -10%, rgba($rs-accent, .07), transparent 60%),
+        #fafafa !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+.rs-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+
+    .rs-login-card {
+        width: 100%;
+        max-width: 380px;
+        background: #fff;
+        border: 1px solid #e4e4e7;
+        border-radius: 16px;
+        box-shadow: 0 1px 2px rgba(9, 9, 11, .04), 0 12px 32px rgba(9, 9, 11, .06);
+        padding: 36px 32px 28px;
+    }
+
+    .rs-mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 650;
+        font-size: 1.05rem;
+        letter-spacing: -0.01em;
+        color: #18181b;
+
+        .rs-mark-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #18181b;
+            position: relative;
+
+            &::after {
+                content: "";
+                position: absolute;
+                right: 6px;
+                bottom: 6px;
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: $rs-accent;
+            }
+        }
+    }
+
+    .rs-login-title {
+        margin: 24px 0 4px;
+        font-size: 1.35rem;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+        color: #18181b;
+    }
+    .rs-login-sub {
+        color: #71717a;
+        font-size: .9rem;
+        margin-bottom: 24px;
+    }
+
+    label {
+        font-size: .8rem;
+        font-weight: 600;
+        color: #3f3f46;
+    }
+    .form-control {
+        height: 42px;
+        border-radius: 8px;
+        border-color: #e4e4e7;
+
+        &:focus {
+            border-color: $rs-accent;
+            box-shadow: 0 0 0 3px rgba($rs-accent, .15);
+        }
+    }
+    .btn-primary {
+        height: 42px;
+        border-radius: 8px;
+        background: #18181b;
+        border-color: #18181b;
+        font-weight: 600;
+
+        &:hover { background: #09090b; }
+    }
+    a { color: $rs-accent; }
+
+    .rs-login-foot {
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid #f4f4f5;
+        font-size: .78rem;
+        color: #a1a1aa;
+        text-align: center;
+    }
+}
